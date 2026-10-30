@@ -24,6 +24,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 5050",
+    "dev:nuxt": "nuxt dev",
+    "build:nuxt": "nuxt build",
+    "preview:nuxt": "nuxt preview",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
     "coverage": "vitest run --coverage",
@@ -485,7 +488,8 @@
     "vue-i18n-extract": "^2.0.7",
     "workbox-build": "^7.4.1",
     "workbox-window": "^7.4.1",
-    "zx": "^8.8.5"
+    "zx": "^8.8.5",
+    "nuxt": "^4.0.0"
   },
   "devEngines": {
     "packageManager": {
@@ -495,12 +499,12 @@
     },
     "runtime": {
       "name": "node",
-      "version": "24.x",
+      "version": "26.x",
       "onFail": "download"
     }
   },
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scarfSettings": {
     "enabled": false
