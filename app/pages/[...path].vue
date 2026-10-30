@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { useHead } from '@vueuse/head';
+import { definePageMeta, useHead } from '#imports';
+
+definePageMeta({ name: 'NotFound' });
 
 const { t } = useI18n();
 
