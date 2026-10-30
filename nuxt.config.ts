@@ -64,8 +64,8 @@ export default defineNuxtConfig({
   },
 
   // The legacy src/ tree now under app/ reuses Nuxt convention directory names. Keep Nuxt from
-  // scanning them as plugins/layouts/pages until Task 5 ports the shell.
-  ignore: ['app/plugins/**', 'app/layouts/**', 'app/pages/*', '!app/pages/index.vue'],
+  // scanning them as plugins/layouts until Task 5 ports the shell.
+  ignore: ['app/plugins/**', 'app/layouts/**'],
 
   // unplugin-auto-import / unplugin-vue-components own auto-imports for now.
   imports: { autoImport: false },

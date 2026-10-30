@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { type ActiveLoader, useLoading } from 'vue-loading-overlay';
 import { layouts } from './layouts/index';
-import HomePage from './pages/Home.page.vue';
-import NotFound from './pages/404.page.vue';
+import HomePage from './views/Home.page.vue';
+import NotFound from './views/404.page.vue';
 import { tools } from './tools';
 import { config } from './config';
 import { useAppTheme } from './ui/theme/themes';
@@ -46,7 +46,7 @@ const router = createRouter({
     {
       path: '/about',
       name: 'about',
-      component: () => import('./pages/About.vue'),
+      component: () => import('./views/About.vue'),
     },
     ...toolsRoutes,
     ...toolsRedirectRoutes,
