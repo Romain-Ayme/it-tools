@@ -157,10 +157,11 @@ export default defineNuxtConfig({
           format: 'es',
           // Tesseract language data is fetched as `<langPath>/<lang>.traineddata.gz`, so the bundled files keep
           // their name and get the content hash as a directory instead (see app/tools/ocr-image/ocr-image.vue).
+          // Everything must stay under `_nuxt/`: Nitro only publishes that directory of the client build.
           assetFileNames: ({ names }: { names: string[] }) =>
             names.some(name => name.endsWith('.traineddata.gz'))
-              ? 'assets/[hash]/[name][extname]'
-              : 'assets/[name]-[hash][extname]',
+              ? '_nuxt/assets/[hash]/[name][extname]'
+              : '_nuxt/assets/[name]-[hash][extname]',
           codeSplitting: {
             // Merge the per-icon dynamic imports into one lazy chunk instead of ~450 tiny ones.
             // includeDependenciesRecursively must stay off, or entry chunks end up statically
