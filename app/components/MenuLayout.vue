@@ -141,7 +141,7 @@ const siderContentWidthPx = computed(() => `${siderContentWidth.value}px`);
   height: 100dvh;
 
   // Small screens: full-width panel fixed below the always-visible top bar
-  // (height exposed by base.layout.vue), fading in/out quickly. Seamless with
+  // (height exposed by BaseLayout.vue), fading in/out quickly. Seamless with
   // the page: same background as the app, no side border.
   &.n-layout-sider--absolute-positioned {
     position: fixed;

@@ -6,7 +6,7 @@ import { LoadingPlugin } from 'vue-loading-overlay';
 import { installAbortSignalPolyfill } from 'abort-signal-polyfill';
 
 import shadow from 'vue-shadow-dom';
-import { plausible } from './plugins/plausible.plugin';
+import { plausible } from './modules/tracker/plausible';
 import { appBaseUrl } from '@/utils/base-url';
 import '@/utils/json5-bigint';
 import '@/utils/json5-bignum';

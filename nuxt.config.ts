@@ -63,9 +63,11 @@ export default defineNuxtConfig({
     '@': appDir,
   },
 
-  // The legacy src/ tree now under app/ reuses Nuxt convention directory names. Keep Nuxt from
-  // scanning them as plugins/layouts until Task 5 ports the shell.
-  ignore: ['app/plugins/**', 'app/layouts/**'],
+  // app/plugins/ and app/layouts/ are real Nuxt conventions now. i18n.plugin.ts is a plain module
+  // (tools import `translate` from it), wrapped by i18n.client.ts: keep Nuxt from registering it.
+  ignore: ['app/plugins/*.plugin.ts'],
+
+  css: ['virtual:uno.css'],
 
   // unplugin-auto-import / unplugin-vue-components own auto-imports for now.
   imports: { autoImport: false },
@@ -102,7 +104,7 @@ export default defineNuxtConfig({
       markdown(),
       svgLoader(),
       Components({
-        dirs: ['app/'],
+        dirs: [appDir],
         extensions: ['vue', 'md'],
         include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
         resolvers: [NaiveUiResolver(), IconsResolver({ prefix: 'icon' })],

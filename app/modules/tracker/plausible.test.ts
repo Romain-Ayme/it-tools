@@ -19,7 +19,7 @@ async function loadPlugin() {
   vi.resetModules();
 
   const { init, track } = await import('@plausible-analytics/tracker');
-  const { createPlausibleInstance } = await import('./plausible.plugin');
+  const { createPlausibleInstance } = await import('./plausible');
 
   return { createPlausibleInstance, init: vi.mocked(init), track: vi.mocked(track) };
 }

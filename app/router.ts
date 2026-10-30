@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { type ActiveLoader, useLoading } from 'vue-loading-overlay';
-import { layouts } from './layouts/index';
 import HomePage from './views/Home.page.vue';
 import NotFound from './views/404.page.vue';
 import { tools } from './tools';
@@ -18,7 +17,7 @@ const toolsRoutes = tools.map(({ path, name, component, ...config }) => ({
   path,
   name,
   component,
-  meta: { isTool: true, layout: layouts.toolLayout, name, ...config },
+  meta: { isTool: true, layout: 'tool', name, ...config },
 }));
 const toolsRedirectRoutes = tools
   .filter(({ redirectFrom }) => redirectFrom && redirectFrom.length > 0)
