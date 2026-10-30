@@ -1,6 +1,6 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
-  "include": ["vite.config.*"],
+  "include": ["vite.preview.config.*", "vitest.config.*"],
   "compilerOptions": {
     "composite": true,
     "types": ["node", "vitest"]

@@ -17,8 +17,7 @@ import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import Sitemap from 'vite-plugin-sitemap';
 
-// Ported from vite.config.ts (still the primary build until Task 8).
-// Deferred: VitePWA (Task 7), <base href> injection / relative `base` (Task 7/8).
+// Single app config (the former vite.config.ts was folded into this file). PWA lives in modules/pwa.ts.
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const appDir = resolve(rootDir, 'app');

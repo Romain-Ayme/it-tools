@@ -399,17 +399,19 @@ If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has a
 pnpm install --ignore-scripts
 ```
 
-### Compile and Hot-Reload for Development
+### Compile and Hot-Reload for Development (Nuxt)
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### Compile and Minify for Production (Nuxt static generate)
 
 ```sh
 pnpm build
 ```
+
+The static site is written to `.output/public`; `pnpm preview` serves it on port 5050.
 
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
@@ -430,7 +432,7 @@ To iterate against the dev server instead, leave `pnpm dev` running and point
 the tests at it. Playwright then leaves the server alone:
 
 ```sh
-E2E_BASE_URL=http://localhost:5173 pnpm test:e2e
+E2E_BASE_URL=http://localhost:3000 pnpm test:e2e
 ```
 
 The dev server compiles routes on demand, so a first run against a cold one can

@@ -40,7 +40,6 @@
         "vite",
         "@vitejs/plugin-vue",
         "@vitejs/plugin-vue-jsx",
-        "vite-plugin-pwa",
         "vite-plugin-vue-markdown",
         "vite-svg-loader"
       ],

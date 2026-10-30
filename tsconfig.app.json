@@ -1,6 +1,6 @@
 {
   "extends": "@vue/tsconfig/tsconfig.json",
-  "include": ["env.d.ts", "app/**/*", "app/**/*.vue", "**/*.d.ts", "node_modules/vite-plugin-pwa/client.d.ts"],
+  "include": ["env.d.ts", "app/**/*", "app/**/*.vue", "**/*.d.ts"],
   "exclude": ["app/**/__tests__/*"],
   "compilerOptions": {
     "lib": ["ES2022"],
