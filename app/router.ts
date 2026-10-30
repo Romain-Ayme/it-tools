@@ -1,8 +1,10 @@
+// Legacy (dead since the Nuxt shell, deleted in Task 8): tools-routes.ts + router.options.ts are the source of truth.
 import { createRouter, createWebHistory } from 'vue-router';
 import { type ActiveLoader, useLoading } from 'vue-loading-overlay';
 import HomePage from './pages/index.vue';
 import NotFound from './pages/[...path].vue';
 import { tools } from './tools';
+import { buildToolRedirectRoutes, buildToolRoutes } from './tools/tools-routes';
 import { config } from './config';
 import { useAppTheme } from './ui/theme/themes';
 
@@ -13,17 +15,8 @@ const demoRoutes =
   import.meta.env.DEV && config.app.env === 'development' ? (await import('./ui/demo/demo.routes')).routes : [];
 
 const $loading = useLoading();
-const toolsRoutes = tools.map(({ path, name, component, ...config }) => ({
-  path,
-  name,
-  component,
-  meta: { isTool: true, layout: 'tool', name, ...config },
-}));
-const toolsRedirectRoutes = tools
-  .filter(({ redirectFrom }) => redirectFrom && redirectFrom.length > 0)
-  .flatMap(
-    ({ path, redirectFrom }) => redirectFrom?.map((redirectSource) => ({ path: redirectSource, redirect: path })) ?? [],
-  );
+const toolsRoutes = buildToolRoutes(tools);
+const toolsRedirectRoutes = buildToolRedirectRoutes(tools);
 
 const router = createRouter({
   history: createWebHistory(config.app.baseUrl),
