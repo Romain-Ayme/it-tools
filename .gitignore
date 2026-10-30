@@ -50,3 +50,7 @@ components.d.ts
 *.vsix
 *.tsbuildinfo
 stats.html
+
+# Nuxt build output
+.nuxt
+.output

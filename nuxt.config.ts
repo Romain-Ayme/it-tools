@@ -43,6 +43,44 @@ function sitemapRoutes(): string[] {
   return paths;
 }
 
+// Where the app is served from; only seeds the `<base href>` (see app/utils/base-url.ts). The Docker image
+// leaves it at `/` and nginx.conf rewrites the exact string `<base href="/">` per request.
+function normalizeBaseUrl(value: string | undefined): string {
+  const segments = (value ?? '').replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+
+  if (segments.some(segment => segment === '..' || !/^[\w.~-]+$/.test(segment))) {
+    throw new Error(`BASE_URL must be a plain path such as "/it-tools/", got ${JSON.stringify(value)}`);
+  }
+
+  return segments.length === 0 ? '/' : `/${segments.join('/')}/`;
+}
+
+// Runs before first paint: avoids a light flash for dark-mode users.
+const darkModeScript = `(function () {
+  try {
+    var mode = localStorage.getItem('vueuse-color-scheme') || 'auto';
+    if (mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      // Unhead emits <meta name="theme-color"> after this script, so it may not exist yet.
+      var setThemeColor = function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) { meta.setAttribute('content', '#1c1c1c'); }
+        return !!meta;
+      };
+      if (!setThemeColor()) { document.addEventListener('DOMContentLoaded', setThemeColor); }
+    }
+  }
+  catch (e) {}
+})();`;
+
+const darkModeStyle = `html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+html, body { background-color: #f1f5f9; }
+html.dark, html.dark body { background-color: #1c1c1c; }`;
+
+const siteUrl = 'https://sharevb-it-tools.vercel.app';
+const siteTitle = 'IT Tools - Handy online tools for developers';
+
 function clientOnly(plugin: Plugin): Plugin {
   return { ...plugin, applyToEnvironment: env => env.name === 'client' };
 }
@@ -65,6 +103,44 @@ export default defineNuxtConfig({
   // app/plugins/ and app/layouts/ are real Nuxt conventions now. i18n.plugin.ts is a plain module
   // (tools import `translate` from it), wrapped by i18n.client.ts: keep Nuxt from registering it.
   ignore: ['app/plugins/*.plugin.ts'],
+
+  app: {
+    // Ported from the former index.html. Hrefs stay relative: they resolve against `<base href>`.
+    head: {
+      htmlAttrs: { lang: 'en' },
+      title: siteTitle,
+      base: { href: normalizeBaseUrl(process.env.BASE_URL) },
+      meta: [
+        { charset: 'UTF-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
+        { name: 'theme-color', content: '#f1f5f9' },
+        { name: 'msapplication-TileColor', content: '#da532c' },
+        { property: 'og:url', content: `${siteUrl}/` },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:image', content: `${siteUrl}/banner.png?v=2` },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:site', content: '@ittoolsdottech' },
+        { name: 'twitter:creator', content: '@cthmsst' },
+        { name: 'twitter:image', content: `${siteUrl}/banner.png?v=2` },
+        { name: 'twitter:image:alt', content: siteTitle },
+      ],
+      style: [{ key: 'color-scheme', innerHTML: darkModeStyle }],
+      script: [{ key: 'dark-mode', innerHTML: darkModeScript, tagPosition: 'head', tagPriority: 'high' }],
+      link: [
+        { rel: 'icon', href: 'favicon.ico' },
+        { rel: 'author', href: 'humans.txt' },
+        { rel: 'canonical', href: siteUrl },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: 'apple-touch-icon.png' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: 'favicon-32x32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: 'favicon-16x16.png' },
+        { rel: 'mask-icon', href: 'safari-pinned-tab.svg', color: '#18a058' },
+        { rel: 'preload', href: 'home.custom.md', as: 'fetch', crossorigin: 'anonymous' },
+        { rel: 'preload', href: 'tools-filter.json', as: 'fetch', crossorigin: 'anonymous' },
+        { rel: 'preload', href: 'external-tools.json', as: 'fetch', crossorigin: 'anonymous' },
+        { rel: 'preload', href: 'tools-settings.json', as: 'fetch', crossorigin: 'anonymous' },
+      ],
+    },
+  },
 
   css: ['virtual:uno.css'],
 
