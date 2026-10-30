@@ -10,7 +10,7 @@ export default defineConfig({
   arrowParens: 'always',
   endOfLine: 'lf',
   ignorePatterns: [
-    'src/libs/**',
+    'app/libs/**',
     'dist/**',
     'coverage/**',
     'auto-imports.d.ts',

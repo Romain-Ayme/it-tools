@@ -11,7 +11,7 @@ import { expect, test } from '@playwright/test';
 // files -- and then checks the app actually works from there.
 //
 // See nginx.conf (the real thing), vite.config.ts (`base` and the baseHref plugin) and
-// src/utils/base-url.ts (how the app reads it back).
+// app/utils/base-url.ts (how the app reads it back).
 
 const BASE_URL = '/it-tools/';
 const DIST = resolve(fileURLToPath(new URL('.', import.meta.url)), '../dist');
@@ -156,7 +156,7 @@ test.describe('Deployment under a subfolder', () => {
     // come back as the same tool rather than as the app root or a 404. In a second tab
     // rather than by reloading this one -- navigating a page that has just pulled in a
     // tool's chunks races with those requests, and the app answers an aborted chunk load
-    // by reloading itself (the vite:preloadError handler in src/main.ts), which cancels
+    // by reloading itself (the vite:preloadError handler in app/main.ts), which cancels
     // the navigation the test is waiting on.
     const fresh = await page.context().newPage();
     await fresh.goto(url);

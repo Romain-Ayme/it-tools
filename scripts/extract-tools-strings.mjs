@@ -3,7 +3,7 @@ import path, { basename } from 'node:path';
 import process from 'node:process';
 import yaml from 'yaml';
 
-const toolsDir = 'src/tools';
+const toolsDir = 'app/tools';
 const localesFile = 'locales/en.yml';
 
 // Load existing locales file or initialize an empty object

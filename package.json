@@ -31,10 +31,10 @@
     "test:e2e": "playwright test",
     "coverage": "vitest run --coverage",
     "typecheck": "vue-tsc --noEmit -p tsconfig.vitest.json --composite false",
-    "lint": "oxlint src",
-    "lint:fix": "oxlint src --fix",
-    "fmt": "oxfmt src",
-    "fmt:check": "oxfmt --check src",
+    "lint": "oxlint app",
+    "lint:fix": "oxlint app --fix",
+    "fmt": "oxfmt app",
+    "fmt:check": "oxfmt --check app",
     "script:routes": "node scripts/route-inventory.mjs",
     "script:create:tool": "node scripts/create-tool.mjs",
     "script:create:ui": "hygen generator ui-component",
@@ -43,7 +43,7 @@
     "script:extract:strings": "node ./scripts/extract-tools-strings.mjs",
     "script:update:git-templates": "node ./scripts/update-git-templates.mjs",
     "script:translate-missing": "node ./scripts/translate-missings.mjs -e ./locales/en.yml -t ./locales/*.yml",
-    "vue-i18n-extract": "vue-i18n-extract report --vueFiles 'src/**/*.?(ts|vue)' --languageFiles 'locales/*.yml'",
+    "vue-i18n-extract": "vue-i18n-extract report --vueFiles 'app/**/*.?(ts|vue)' --languageFiles 'locales/*.yml'",
     "precommit": "pnpm install --ignore-scripts && pnpm lint:fix && pnpm typecheck"
   },
   "dependencies": {

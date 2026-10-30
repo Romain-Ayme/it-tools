@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'yaml';
 
-const toolsDir = 'src/tools';
+const toolsDir = 'app/tools';
 const localesFile = 'locales/en.yml';
 
 // Load existing locales file or initialize an empty object

@@ -28,7 +28,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 // Where the app will be served from. The build itself is path-agnostic -- `base` below is
 // relative, so every asset URL is resolved against the file that references it -- and this
 // only seeds the `<base href>` in index.html, which is what the app and the browser read
-// the deployment path from at runtime (see src/utils/base-url.ts).
+// the deployment path from at runtime (see app/utils/base-url.ts).
 //
 // Setting it is only needed for a plain static deployment into a subfolder (GitHub Pages,
 // `dist` dropped into a directory), because there is no server to fill it in. The Docker
@@ -85,9 +85,9 @@ function baseHref(base: string): Plugin {
 }
 
 // Locales are code-split: only en is bundled eagerly, the rest become lazy chunks fetched on
-// first use (see src/plugins/i18n.plugin.ts). VITE_AVAILABLE_LOCALES filters the locales
+// first use (see app/plugins/i18n.plugin.ts). VITE_AVAILABLE_LOCALES filters the locales
 // offered at runtime instead of trimming the build.
-const includeLocales = [resolve(__dirname, 'src/tools/*/locales/**'), resolve(__dirname, 'locales/**')];
+const includeLocales = [resolve(__dirname, 'app/tools/*/locales/**'), resolve(__dirname, 'locales/**')];
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -122,7 +122,7 @@ export default defineConfig({
     svgLoader(),
     VitePWA({
       registerType: 'autoUpdate',
-      // src/main.ts registers the worker itself, against the base the app resolved at
+      // app/main.ts registers the worker itself, against the base the app resolved at
       // runtime. Turning the injection off means the plugin no longer infers the
       // `autoUpdate` workbox flags either, hence skipWaiting/clientsClaim below.
       injectRegister: false,
@@ -213,7 +213,7 @@ export default defineConfig({
       },
     }),
     Components({
-      dirs: ['src/'],
+      dirs: ['app/'],
       extensions: ['vue', 'md'],
       include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
       resolvers: [NaiveUiResolver(), IconsResolver({ prefix: 'icon' })],
@@ -232,7 +232,7 @@ export default defineConfig({
           robots: [{ userAgent: '*', allow: '/' }],
           dynamicRoutes: (() => {
             const paths = ['/', '/about'];
-            fg.sync('src/tools/*/index.ts').forEach((file) => {
+            fg.sync('app/tools/*/index.ts').forEach((file) => {
               const content = fs.readFileSync(file, 'utf-8');
               const pathMatch = content.match(/path:\s*['"`]([^'"`]+)['"`]/);
               if (pathMatch) {
@@ -256,24 +256,24 @@ export default defineConfig({
   base: './',
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-      'node:fs/promises': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      'node:fs': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
+      '@': fileURLToPath(new URL('./app', import.meta.url)),
+      'node:fs/promises': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      'node:fs': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
       // Must come before the bare `fs` entry: aliases match by prefix, so `fs` alone would rewrite
       // `fs/promises` to `_empty.ts/promises`. cron-parser's CronFileParser reaches for it.
-      'fs/promises': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      fs: fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      '@babel/core': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      'isolated-vm': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      'onnxruntime-node': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      'unpdf/pdfjs': fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
-      // The ONNX runtime files shipped by src/utils/transformers-env.ts; the package's `exports` don't list them.
+      'fs/promises': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      fs: fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      '@babel/core': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      'isolated-vm': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      'onnxruntime-node': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      'unpdf/pdfjs': fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
+      // The ONNX runtime files shipped by app/utils/transformers-env.ts; the package's `exports` don't list them.
       '@huggingface/transformers/dist': fileURLToPath(
         new URL('./node_modules/@huggingface/transformers/dist', import.meta.url),
       ),
       'webcrypto-liner-shim': !process.env.VERCEL
         ? 'webcrypto-liner-shim'
-        : fileURLToPath(new URL('./src/_empty.ts', import.meta.url)),
+        : fileURLToPath(new URL('./app/_empty.ts', import.meta.url)),
     },
   },
   define: {
@@ -307,13 +307,13 @@ export default defineConfig({
       output: {
         format: 'es',
         // Tesseract language data is fetched as `<langPath>/<lang>.traineddata.gz`, so the bundled files keep their
-        // name and get the content hash as a directory instead (see src/tools/ocr-image/ocr-image.vue).
+        // name and get the content hash as a directory instead (see app/tools/ocr-image/ocr-image.vue).
         assetFileNames: ({ names }) =>
           names.some((name) => name.endsWith('.traineddata.gz'))
             ? 'assets/[hash]/[name][extname]'
             : 'assets/[name]-[hash][extname]',
         codeSplitting: {
-          // Tool icons are loaded through per-icon dynamic imports (see src/tools/*/index.ts);
+          // Tool icons are loaded through per-icon dynamic imports (see app/tools/*/index.ts);
           // merge them into a single lazy chunk instead of ~450 tiny ones.
           // includeDependenciesRecursively must stay off: with it, shared helper modules
           // get captured into this chunk and entry chunks end up statically importing it,

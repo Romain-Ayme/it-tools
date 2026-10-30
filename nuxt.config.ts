@@ -21,16 +21,16 @@ import Sitemap from 'vite-plugin-sitemap';
 // Deferred: VitePWA (Task 7), <base href> injection / relative `base` (Task 7/8).
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
-const srcDir = resolve(rootDir, 'src');
-const emptyShim = resolve(srcDir, '_empty.ts');
+const appDir = resolve(rootDir, 'app');
+const emptyShim = resolve(appDir, '_empty.ts');
 const hostname = process.env.HOSTNAME;
 
 // Locales are code-split: only en is bundled eagerly, the rest become lazy chunks.
-const includeLocales = [resolve(rootDir, 'src/tools/*/locales/**'), resolve(rootDir, 'locales/**')];
+const includeLocales = [resolve(rootDir, 'app/tools/*/locales/**'), resolve(rootDir, 'locales/**')];
 
 function sitemapRoutes(): string[] {
   const paths = ['/', '/about'];
-  fg.sync('src/tools/*/index.ts', { cwd: rootDir, absolute: true }).forEach((file) => {
+  fg.sync('app/tools/*/index.ts', { cwd: rootDir, absolute: true }).forEach((file) => {
     const content = readFileSync(file, 'utf-8');
     const pathMatch = content.match(/path:\s*['"`]([^'"`]+)['"`]/);
     if (pathMatch) {
@@ -57,11 +57,15 @@ export default defineNuxtConfig({
     preset: 'static',
   },
 
-  // Product code still lives in src/ until Task 4; `@` must keep pointing there.
-  // (Nuxt's own `@` → srcDir alias is overridden; `~` keeps pointing at app/.)
+  // Product code lives in app/; `@` points there (Nuxt's default `@` is srcDir, i.e. app/ too).
+  // (Kept explicit so the alias does not depend on Nuxt's srcDir default.)
   alias: {
-    '@': srcDir,
+    '@': appDir,
   },
+
+  // The legacy src/ tree now under app/ reuses Nuxt convention directory names. Keep Nuxt from
+  // scanning them as plugins/layouts/pages until Task 5 ports the shell.
+  ignore: ['app/plugins/**', 'app/layouts/**', 'app/pages/*', '!app/pages/index.vue'],
 
   // unplugin-auto-import / unplugin-vue-components own auto-imports for now.
   imports: { autoImport: false },
@@ -98,7 +102,7 @@ export default defineNuxtConfig({
       markdown(),
       svgLoader(),
       Components({
-        dirs: ['src/'],
+        dirs: ['app/'],
         extensions: ['vue', 'md'],
         include: [/\.vue$/, /\.vue\?vue/, /\.md$/],
         resolvers: [NaiveUiResolver(), IconsResolver({ prefix: 'icon' })],
@@ -135,7 +139,7 @@ export default defineNuxtConfig({
         'isolated-vm': emptyShim,
         'onnxruntime-node': emptyShim,
         'unpdf/pdfjs': emptyShim,
-        // The ONNX runtime files shipped by src/utils/transformers-env.ts; the package's `exports` don't list them.
+        // The ONNX runtime files shipped by app/utils/transformers-env.ts; the package's `exports` don't list them.
         '@huggingface/transformers/dist': resolve(rootDir, 'node_modules/@huggingface/transformers/dist'),
         ...(process.env.VERCEL ? { 'webcrypto-liner-shim': emptyShim } : {}),
       },
@@ -151,7 +155,7 @@ export default defineNuxtConfig({
         output: {
           format: 'es',
           // Tesseract language data is fetched as `<langPath>/<lang>.traineddata.gz`, so the bundled files keep
-          // their name and get the content hash as a directory instead (see src/tools/ocr-image/ocr-image.vue).
+          // their name and get the content hash as a directory instead (see app/tools/ocr-image/ocr-image.vue).
           assetFileNames: ({ names }: { names: string[] }) =>
             names.some(name => name.endsWith('.traineddata.gz'))
               ? 'assets/[hash]/[name][extname]'

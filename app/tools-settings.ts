@@ -4,7 +4,7 @@ import type { ToolsSettings } from '@/utils/tools-settings';
 export { type ToolsSettings, getToolsSettingString } from '@/utils/tools-settings';
 
 // Optional per-deployment settings. Lives in its own top-level-await module so the
-// fetch runs concurrently with the config fetches in src/tools/index.ts (sibling async
+// fetch runs concurrently with the config fetches in app/tools/index.ts (sibling async
 // module subgraphs evaluate in parallel) instead of serially after them.
 export const toolsSettings: ToolsSettings = await fetch(`${base}tools-settings.json`)
   .then((response) => (response.ok ? (response.json() as Promise<ToolsSettings>) : {}))

@@ -20,7 +20,7 @@ export default defineConfig({
     process: 'readonly',
   },
   ignorePatterns: [
-    'src/libs/**',
+    'app/libs/**',
     'dist/**',
     'coverage/**',
     'auto-imports.d.ts',
@@ -39,7 +39,7 @@ export default defineConfig({
           {
             name: '@vueuse/core',
             importNames: ['useClipboard'],
-            message: 'Please use local useCopy from src/composable/copy.ts instead of useClipboard.',
+            message: 'Please use local useCopy from app/composable/copy.ts instead of useClipboard.',
           },
         ],
       },

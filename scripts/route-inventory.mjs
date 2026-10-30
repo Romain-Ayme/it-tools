@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
-const defaultToolsDir = join(repoRoot, 'src/tools');
+const defaultToolsDir = join(repoRoot, 'app/tools');
 
 /**
  * @param {string} [toolsDir]

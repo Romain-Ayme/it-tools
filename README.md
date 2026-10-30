@@ -191,7 +191,7 @@ It is a two level json, with the first level being for `tool name` and the secon
 }
 ```
 
-You can find `tool name` and `parameter name` in the tools source code `src/tools` subfolder :
+You can find `tool name` and `parameter name` in the tools source code `app/tools` subfolder :
 
 - example pattern for `const global = useQueryParamOrStorage({ storageName: 'regex-tester:g', name: 'global', defaultValue: true });`:
 
@@ -377,7 +377,7 @@ with the following settings:
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "always"
   },
-  "i18n-ally.localesPaths": ["locales", "src/tools/*/locales"],
+  "i18n-ally.localesPaths": ["locales", "app/tools/*/locales"],
   "i18n-ally.keystyle": "nested"
 }
 ```
@@ -464,7 +464,7 @@ To create a new tool, there is a script that generate the boilerplate of the new
 pnpm run script:create:tool my-tool-name
 ```
 
-It will create a directory in `src/tools` with the correct files. You will need to fill `src/tools/_my-tool-name_/index.ts` with tool name, category, description... and then develop the tool.
+It will create a directory in `app/tools` with the correct files. You will need to fill `app/tools/_my-tool-name_/index.ts` with tool name, category, description... and then develop the tool.
 
 ## Installation methods
 

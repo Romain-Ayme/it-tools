@@ -23,7 +23,7 @@ process.env.TZ = 'UTC';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
-  testDir: './src',
+  testDir: './app',
   testMatch: /\.e2e\.(spec\.)?ts$/,
   /* First paint of heavy lazy-loaded tools can exceed the 5s default on
      slow CI browsers (webkit especially). Three workers share a runner, so

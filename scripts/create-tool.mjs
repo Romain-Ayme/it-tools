@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const currentDirname = dirname(fileURLToPath(import.meta.url));
 
-const toolsDir = join(currentDirname, '..', 'src', 'tools');
+const toolsDir = join(currentDirname, '..', 'app', 'tools');
 
 const toolName = process.argv[2];
 

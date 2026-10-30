@@ -1,7 +1,7 @@
 {
   "extends": "@vue/tsconfig/tsconfig.json",
-  "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "**/*.d.ts", "node_modules/vite-plugin-pwa/client.d.ts"],
-  "exclude": ["src/**/__tests__/*"],
+  "include": ["env.d.ts", "app/**/*", "app/**/*.vue", "**/*.d.ts", "node_modules/vite-plugin-pwa/client.d.ts"],
+  "exclude": ["app/**/__tests__/*"],
   "compilerOptions": {
     "lib": ["ES2022"],
     "target": "es2022",
@@ -9,7 +9,7 @@
     "moduleResolution": "bundler",
     "composite": true,
     "paths": {
-      "@/*": ["./src/*"],
+      "@/*": ["./app/*"],
       "figue": ["./node_modules/figue/dist/index.d.ts"],
       "@it-tools/oggen": ["./node_modules/@it-tools/oggen/dist/index.d.ts"],
       "libphonenumber-js/types": ["./node_modules/libphonenumber-js/types.d.ts"]

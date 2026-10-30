@@ -8,13 +8,13 @@ const sources = [
     repository: 'github/gitignore',
     ref: 'main',
     extension: '.gitignore',
-    output: 'src/tools/gitignore-generator/gitignore-templates.json',
+    output: 'app/tools/gitignore-generator/gitignore-templates.json',
   },
   {
     repository: 'alexkaratarakis/gitattributes',
     ref: 'master',
     extension: '.gitattributes',
-    output: 'src/tools/gitattributes-generator/gitattributes-templates.json',
+    output: 'app/tools/gitattributes-generator/gitattributes-templates.json',
   },
 ];
 

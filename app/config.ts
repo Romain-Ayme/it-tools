@@ -20,7 +20,7 @@ export const config = figue({
       format: 'string',
       default: '/',
       // Not import.meta.env.BASE_URL: the bundle is built path-agnostic, so the real
-      // base only shows up at runtime. See src/utils/base-url.ts.
+      // base only shows up at runtime. See app/utils/base-url.ts.
       env: 'BASE_URL',
     },
     env: {

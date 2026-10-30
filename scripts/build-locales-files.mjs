@@ -27,7 +27,7 @@ async function createMissingLocaleFile({ localeKey }) {
   const { filePaths: localesDirs } = await getPathsFromGlobs({
     patterns: [
       'locales',
-      'src/tools/*/locales',
+      'app/tools/*/locales',
     ],
     onlyFiles: false,
   });
@@ -48,7 +48,7 @@ async function createMissingLocaleFile({ localeKey }) {
 const { filePaths } = await getPathsFromGlobs({
   patterns: [
     'locales/*.yml',
-    'src/tools/*/locales/*.yml',
+    'app/tools/*/locales/*.yml',
   ],
 });
 

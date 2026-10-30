@@ -16,7 +16,7 @@ import 'cropperjs/dist/cropper.css';
 // and evaluating it (before the component renders) is what makes the instances available.
 //
 // With an instance set, md-editor-v3 also skips the matching stylesheets: katex.css is
-// already loaded globally (src/main.ts), the cropper styles are imported above and the
+// already loaded globally (app/main.ts), the cropper styles are imported above and the
 // highlight.js theme is provided by markdown-editor.vue.
 config({
   editorExtensions: {
