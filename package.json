@@ -25,7 +25,7 @@
     "build": "vite build",
     "preview": "vite preview --port 5050",
     "dev:nuxt": "nuxt dev",
-    "build:nuxt": "nuxt build",
+    "build:nuxt": "nuxt generate",
     "preview:nuxt": "nuxt preview",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
