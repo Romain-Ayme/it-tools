@@ -26,7 +26,7 @@
     "preview": "vite preview --port 5050",
     "dev:nuxt": "nuxt dev",
     "build:nuxt": "nuxt generate",
-    "preview:nuxt": "nuxt preview",
+    "preview:nuxt": "vite preview --outDir .output/public --host 127.0.0.1 --port 5051",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
     "coverage": "vitest run --coverage",
